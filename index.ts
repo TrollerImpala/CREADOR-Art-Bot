@@ -167,3 +167,20 @@ client.on(Events.MessageCreate, async (message) => {
 
 // Iniciar sesión
 client.login(process.env.DISCORD_TOKEN);
+
+
+// Servidor HTTP ligero para mantener vivo el Web Service en el hosting
+const port = Number(process.env.PORT) || 8080;
+
+Bun.serve({
+  port,
+  hostname: '0.0.0.0',
+  fetch(req) {
+    return new Response('Bot activo 24/7', {
+      status: 200,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  },
+});
+
+console.log(`🌐 Servidor web escuchando en el puerto ${port}`);
