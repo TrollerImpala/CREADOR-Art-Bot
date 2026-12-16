@@ -166,15 +166,19 @@ client.on(Events.MessageCreate, async (message) => {
 });
 
 // Iniciar sesión
+client.on(Events.Debug, (info) => {
+  console.log('[DISCORD DEBUG]:', info);
+});
+
 client.on(Events.Error, (error) => {
   console.error('❌ Error en el cliente de Discord:', error);
 });
 
+console.log('Token cargado:', process.env.DISCORD_TOKEN ? 'SÍ (longitud: ' + process.env.DISCORD_TOKEN.length + ')' : 'NO (undefined)');
+
 client.login(process.env.DISCORD_TOKEN)
-  .then(() => console.log('🔑 Token aceptado, conectando al Gateway...'))
-  .catch((err) => console.error('🚨 Falló el login de Discord:', err));
-
-
+  .then(() => console.log('🔑 Login resuelto'))
+  .catch((err) => console.error('🚨 Error en login:', err));
 const port = Number(process.env.PORT) || 8080;
 
 Bun.serve({
