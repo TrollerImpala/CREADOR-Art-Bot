@@ -166,8 +166,13 @@ client.on(Events.MessageCreate, async (message) => {
 });
 
 // Iniciar sesión
-client.login(process.env.DISCORD_TOKEN);
+client.on(Events.Error, (error) => {
+  console.error('❌ Error en el cliente de Discord:', error);
+});
 
+client.login(process.env.DISCORD_TOKEN)
+  .then(() => console.log('🔑 Token aceptado, conectando al Gateway...'))
+  .catch((err) => console.error('🚨 Falló el login de Discord:', err));
 
 
 const port = Number(process.env.PORT) || 8080;
