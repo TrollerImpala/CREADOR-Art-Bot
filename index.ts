@@ -169,7 +169,7 @@ client.on(Events.MessageCreate, async (message) => {
 client.login(process.env.DISCORD_TOKEN);
 
 
-// Servidor HTTP ligero para mantener vivo el Web Service en el hosting
+
 const port = Number(process.env.PORT) || 8080;
 
 Bun.serve({
